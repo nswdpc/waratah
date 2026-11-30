@@ -35,8 +35,6 @@ class ElementBannerExtension extends Extension
 
     public const BRAND_LIGHT = 'light';
 
-    private static bool $inline_editable = false;
-
     private static array $db = [
         'BannerStyle' => 'Varchar(64)',
         'AltStyle' => 'Boolean',// deprecated - see BannerBrand
