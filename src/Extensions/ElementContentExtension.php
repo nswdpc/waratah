@@ -41,8 +41,6 @@ class ElementContentExtension extends Extension
         'CoreContentLink'
     ];
 
-    private static bool $inline_editable = false;
-
     public function getAllowedFileTypes(): array
     {
         $types = $this->getOwner()->config()->get('allowed_file_types');
