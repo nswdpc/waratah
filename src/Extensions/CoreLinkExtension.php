@@ -16,7 +16,6 @@ use SilverStripe\Core\Extension;
  * requirements to provide backwards compatibility
  * @property ?string $CoreLinkDescription
  * @property int $CoreLinkImageID
- * @method \SilverStripe\Assets\Image Image()
  * @extends \SilverStripe\Core\Extension<(\SilverStripe\LinkField\Models\Link & static)>
  * @method \SilverStripe\Assets\Image CoreLinkImage()
  */

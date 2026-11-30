@@ -15,8 +15,6 @@ use SilverStripe\Forms\TabSet;
 use SilverStripe\Forms\TextField;
 use SilverStripe\Forms\TextareaField;
 use SilverStripe\Forms\HTMLEditor\HTMLEditorField;
-use gorriecoe\Link\Models\Link;
-use gorriecoe\LinkField\LinkField;
 use SilverStripe\LinkField\Models\Link as CoreLink;
 use SilverStripe\LinkField\Form\MultiLinkField as CoreMultiLinkField;
 use SilverStripe\LinkField\Form\LinkField as CoreLinkField;
@@ -37,12 +35,6 @@ use SilverStripe\LinkField\Form\LinkField as CoreLinkField;
  * @property int $LogoImageID
  * @method \SilverStripe\Assets\File LogoSVG()
  * @method \SilverStripe\Assets\File LogoImage()
- * @method \SilverStripe\ORM\ManyManyList<\gorriecoe\Link\Models\Link> FooterLinksCol1()
- * @method \SilverStripe\ORM\ManyManyList<\gorriecoe\Link\Models\Link> FooterLinksCol2()
- * @method \SilverStripe\ORM\ManyManyList<\gorriecoe\Link\Models\Link> FooterLinksCol3()
- * @method \SilverStripe\ORM\ManyManyList<\gorriecoe\Link\Models\Link> FooterLinksCol4()
- * @method \SilverStripe\ORM\ManyManyList<\gorriecoe\Link\Models\Link> FooterLinksSub()
- * @method \SilverStripe\ORM\ManyManyList<\gorriecoe\Link\Models\Link> SocialLinks()
  * @extends \SilverStripe\Core\Extension<(\SilverStripe\SiteConfig\SiteConfig & static)>
  * @property int $BuiltByID
  * @method \SilverStripe\LinkField\Models\Link BuiltBy()
@@ -94,24 +86,6 @@ class SiteConfigExtension extends Extension
         'CoreFooterLinksSub',
         'CoreSocialLinks',
         'BuiltBy'
-    ];
-
-    private static array $many_many = [
-        'FooterLinksCol1' => Link::class,
-        'FooterLinksCol2' => Link::class,
-        'FooterLinksCol3' => Link::class,
-        'FooterLinksCol4' => Link::class,
-        'FooterLinksSub' => Link::class,
-        'SocialLinks' => Link::class
-    ];
-
-    private static array $many_many_extraFields = [
-        'FooterLinksCol1' => ['Sort' => 'Int'],
-        'FooterLinksCol2' => ['Sort' => 'Int'],
-        'FooterLinksCol3' => ['Sort' => 'Int'],
-        'FooterLinksCol4' => ['Sort' => 'Int'],
-        'FooterLinksSub' => ['Sort' => 'Int'],
-        'SocialLinks' => ['Sort' => 'Int']
     ];
 
     private static array $has_many = [
@@ -227,9 +201,7 @@ class SiteConfigExtension extends Extension
 
             // remove fields, added to composites
             $fields->removeByName([
-                $navigationLink,
                 "Core" . $navigationLink,
-                $navigationLink . "ID",
                 "Core" . $navigationLink . "ID"
             ]);
 
@@ -244,9 +216,7 @@ class SiteConfigExtension extends Extension
 
         // Single SocialLinks relation
         $fields->removeByName([
-            "SocialLinks",
-            "CoreSocialLinks",
-            "SocialLinksID"
+            "CoreSocialLinks"
         ]);
         $fields->addFieldToTab(
             'Root.Footer.Social',
@@ -315,8 +285,8 @@ class SiteConfigExtension extends Extension
     }
 
     /**
-     * Get the relevant link field based on the migration state of a link
-     * @param string $relationName the name of a link e.g TravelBans
+     * Get the relevant link field based on the relation name passed
+     * @param string $relationName the name of a link e.g FooterLinksCol1
      */
     public function getLinkFieldForRelation(string $relationName): CompositeField
     {
@@ -331,24 +301,13 @@ class SiteConfigExtension extends Extension
             )
         );
 
-        // the new links field always shows (migration target)
+        // links field for the relation
         $linksCompositeField->push(
             CoreMultiLinkField::create(
                 'Core' . $relationName,
                 _t(self::class . ".LINKS", "Links")
             )
         );
-
-        // Legacy field, only show if there are actual unmigrated links remaining
-        if ($this->getOwner()->getManyManyComponents($relationName)->filter(['IsMigrated' => 0])->count() > 0) {
-            $linksCompositeField->push(
-                LinkField::create(
-                    $relationName,
-                    _t(self::class . ".LINKS", "Links") . " " . _t(self::class . ".LINKS_LEGACY", "(legacy)"),
-                    $this->getOwner()
-                )->setSortColumn('Sort')
-            );
-        }
 
         return $linksCompositeField;
     }
@@ -369,28 +328,7 @@ class SiteConfigExtension extends Extension
     {
 
         // core link relation is a has many
-        $coreLinks = $this->getOwner()->getComponents('Core' . $relationName)->sort(['Sort' => 'ASC']);
-        // legacy is a many many
-        $unmigratedLinks = $this->getOwner()->getManyManyComponents($relationName)->filter(['IsMigrated' => 0]);
-        if ($unmigratedLinks->count() == 0) {
-            // all migrated, show all core links found
-            return $coreLinks;
-        }
-
-        $result = \SilverStripe\Model\List\ArrayList::create();
-        // get all new 'core' record links
-        foreach ($coreLinks as $coreLink) {
-            $result->push($coreLink);
-        }
-
-        // add on any unmigrated records
-        foreach ($unmigratedLinks as $unmigratedLink) {
-            // not yet migrated
-            $result->push($unmigratedLink);
-        }
-
-        // return sorted result
-        return $result->sort(['Sort' => 'ASC']);
+        return $this->getOwner()->getComponents('Core' . $relationName)->sort(['Sort' => 'ASC']);
     }
 
     /**

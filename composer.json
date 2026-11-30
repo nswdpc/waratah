@@ -35,9 +35,8 @@
         "nswdpc/silverstripe-field-hint": "^2",
         "nswdpc/silverstripe-grid-helpers": "^2",
         "nswdpc/silverstripe-datetime-inputs": "^2",
-        "nswdpc/silverstripe-notices": "^2 || ^3",
+        "nswdpc/silverstripe-notices": "^3",
         "nswdpc/silverstripe-analytics-chooser": "^1",
-        "nswdpc/silverstripe-linkfield": "^2.1",
         "silverstripe/linkfield": "^5"
     },
     "require-dev": {
