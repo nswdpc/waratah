@@ -39,13 +39,6 @@ NSWDPC\Elemental\Models\Banner\ElementBanner:
 NSWDPC\Schema\SpecialAnnouncement\SpecialAnnouncement:
   extensions:
     - 'NSWDPC\Waratah\Extensions\SpecialAnnouncementExtension'
-# Video extension requirements
-NSWDPC\Elemental\Models\FeaturedVideo\ElementFeaturedVideo:
-  extensions:
-    - 'NSWDPC\Waratah\Extensions\IframeVideoExtension'
-NSWDPC\Elemental\Models\FeaturedVideo\GalleryVideo:
-  extensions:
-    - 'NSWDPC\Waratah\Extensions\IframeVideoExtension'
 # Notice extension requirements
 NSWDPC\Notices\Notice:
   extensions:
