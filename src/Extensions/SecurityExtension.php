@@ -15,7 +15,6 @@ use SilverStripe\Security\Authenticator as AuthenticatorInterface;
  */
 class SecurityExtension extends Extension
 {
-
     /**
      * Returns whether a lost password handler is available
      */
