@@ -69,7 +69,7 @@ class SpecialAnnouncementExtension extends Extension implements TemplateGlobalPr
         foreach ($announcements as $announcement) {
             $linkURL = '';
             $linkTitle = '';
-            $link = $announcement->Link();
+            $link = $announcement->getDerivedLink();
             if ($link && $link->isInDB()) {
                 $linkURL = $link->getLinkURL();
                 $linkTitle = $link->Title;
