@@ -6,11 +6,11 @@
     <% if Media_LinkToImage == 1 %><a <% if Media_GalleryClass %>class="{$Media_GalleryClass}"<% end_if %> href="{$Media_Image.ScaleMaxWidth(1920).AbsoluteURL.XML}"><% end_if %>
 
     <% if $Media_ImageWidth > 0 && $Media_ImageHeight > 0 %>
-        {$Media_Image.FocusFill($Media_ImageWidth, $Media_ImageHeight)}
+        {$Media_Image.FocusFill($Media_ImageWidth.Value, $Media_ImageHeight.Value)}
     <% else_if $Media_ImageWidth > 0 %>
-        {$Media_Image.ScaleWidth($Media_ImageWidth)}
+        {$Media_Image.ScaleWidth($Media_ImageWidth.Value)}
     <% else_if $Media_ImageHeight > 0 %>
-        {$Media_Image.ScaleHeight($Media_ImageHeight)}
+        {$Media_Image.ScaleHeight($Media_ImageHeight.Value)}
     <% else %>
         <%-- both are 0 --%>
         <img src="{$Media_Image.URL}" alt="{$Media_Image.AltText}" loading="lazy">

@@ -16,7 +16,7 @@
                 </div>
             <% else_if $ContentBlock_IconSVG %>
                 <div class="nsw-content-block__icon">
-                <img src="{$ContentBlock_IconSVG.URL}">
+                <img src="{$ContentBlock_IconSVG.URL}" loading="lazy">
                 </div>
             <% end_if %>
             </div>

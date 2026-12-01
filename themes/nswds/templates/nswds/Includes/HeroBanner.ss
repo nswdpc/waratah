@@ -70,9 +70,9 @@
                     <% if $HeroBanner_WithLines %>
                         <div class="nsw-hero-banner__lines"></div>
                     <% else_if $HeroBanner_Image %>
-                        <img class="nsw-hero-banner__image" src="{$HeroBanner_Image.FocusFill(500,500).URL}" alt="{$HeroBanner_Image.AltText.XML}">
+                        <img class="nsw-hero-banner__image" src="{$HeroBanner_Image.FocusFill(500,500).URL}" alt="{$HeroBanner_Image.AltText.XML}" loading="lazy">
                     <% else_if $HeroBanner_ImageURL %>
-                        <img class="nsw-hero-banner__image" src="{$HeroBanner_ImageURL}" width="500" height="500" alt="">
+                        <img class="nsw-hero-banner__image" src="{$HeroBanner_ImageURL}" width="500" height="500" alt="" loading="lazy">
                     <% else %>
                         <div class="nsw-hero-banner__bg"></div>
                     <% end_if %>
