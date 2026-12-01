@@ -8,6 +8,7 @@ use SilverStripe\Versioned\Versioned;
 
 /**
  * Provides before/after build hooks
+ * See: https://github.com/silverstripe/silverstripe-framework/pull/12075
  * @author James
  * @extends \SilverStripe\Core\Extension<(\SilverStripe\Dev\Command\DbBuild & static)>
  */
