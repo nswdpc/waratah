@@ -20,7 +20,6 @@ use SilverStripe\LinkField\Form\MultiLinkField as CoreMultiLinkField;
  */
 class ElementalFeature extends ElementContent
 {
-
     private static string $table_name = 'ElementalFeature';
 
     private static string $singular_name = 'Content block';
