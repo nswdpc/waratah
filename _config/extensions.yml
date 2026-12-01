@@ -20,10 +20,6 @@ PageController:
   extensions:
     - 'NSWDPC\Waratah\Extensions\DesignSystemAssetExtension'
     - 'NSWDPC\Waratah\Extensions\PageControllerExtension'
-# Archive Admin extension requirements
-SilverStripe\VersionedAdmin\ArchiveAdmin:
-  extensions:
-    - 'NSWDPC\Waratah\Extensions\ArchiveAdminExtension'
 # SiteConfig extension requirements
 SilverStripe\SiteConfig\SiteConfig:
   extensions:
