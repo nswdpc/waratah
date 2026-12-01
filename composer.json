@@ -37,7 +37,8 @@
         "nswdpc/silverstripe-datetime-inputs": "^2",
         "nswdpc/silverstripe-notices": "^3",
         "nswdpc/silverstripe-analytics-chooser": "^1",
-        "silverstripe/linkfield": "^5"
+        "silverstripe/linkfield": "^5",
+        "nswdpc/silverstripe-schema-specialannouncement": "^3"
     },
     "require-dev": {
         "cambis/silverstripe-rector": "^2",
