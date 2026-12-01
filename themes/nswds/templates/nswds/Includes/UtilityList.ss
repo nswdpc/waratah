@@ -24,7 +24,7 @@
     <% end_if %>
 
     <% if $UtilityList_Features.share %>
-    <li class="nsw-utility-list__item js-share" aria-controls="<% if $UtilityList_ShareID %>{$UtilityList_ShareID}<% else %>utility-list<% end_if %>-social-share" data-title="<%t nswds.SOCIAL_SHARING 'Social Sharing' %>">
+    <li class="nsw-utility-list__item js-share" aria-controls="<% if $UtilityList_ShareID %>{$UtilityList_ShareID}<% else %>utility-list<% end_if %>-social-share" data-title="<%t nswds.SOCIAL_SHARING 'Social Sharing' %>" data-sanitise="open">
       <% include nswds/Icon Icon_Icon='share' %>
       <span data-anchor><%t nswds.FEATURE_SHARE_NETWORK 'Share this page' %></span>
       <div id="<% if $UtilityList_ShareID %>{$UtilityList_ShareID}<% else %>utility-list<% end_if %>-social-share" class="nsw-toggletip__element nsw-toggletip__element--light">
