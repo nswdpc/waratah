@@ -15,6 +15,7 @@ use SilverStripe\Forms\DateField;
 use SilverStripe\AssetAdmin\Forms\UploadField;
 use SilverStripe\Assets\Image;
 use SilverStripe\Model\ArrayData;
+use SilverStripe\Model\List\ArrayList;
 
 /**
  * @property ?string $Abstract
@@ -275,7 +276,7 @@ class PageExtension extends Extension
     /**
      * BC method, see InPageNavigation
      */
-    public function ElementNav(): ?\SilverStripe\ORM\ArrayList
+    public function ElementNav(): ?ArrayList
     {
         return $this->InPageNavigation();
     }
