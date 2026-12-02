@@ -17,7 +17,6 @@ Page:
     - 'NSWDPC\Elemental\Models\Image\ElementImage'
     - 'NSWDPC\Elemental\Models\LinksBlock\ElementalLinks'
     - 'NSWDPC\Elemental\Models\Iframe\ElementIframe'
-    - 'NSWDPC\Elemental\Models\Mediawesome\ElementMediawesome'
     - 'NSWDPC\Elemental\Models\FeaturedVideo\ElementVideo'
     - 'DNADesign\Elemental\Models\ElementContent'
     - 'DNADesign\ElementalUserForms\Model\ElementForm'
