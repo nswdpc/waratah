@@ -1,8 +1,0 @@
-
-            </article>
-
-        </main>
-
-    </div>
-
-</div>
