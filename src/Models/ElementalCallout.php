@@ -21,7 +21,7 @@ class ElementalCallout extends ElementContent
 
     private static string $plural_name = 'Callout';
 
-    private static string $description = 'Create a callout component';
+    private static string $class_description = 'Create a callout component';
 
     private static string $icon = 'font-icon-nswds';
 
