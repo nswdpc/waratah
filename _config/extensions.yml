@@ -19,7 +19,6 @@ SilverStripe\ErrorPage\ErrorPage:
 PageController:
   extensions:
     - 'NSWDPC\Waratah\Extensions\DesignSystemAssetExtension'
-    - 'NSWDPC\Waratah\Extensions\PageControllerExtension'
 # SiteConfig extension requirements
 SilverStripe\SiteConfig\SiteConfig:
   extensions:

@@ -1,4 +1,13 @@
 <div class="nsw-callout">
+    <% if $Callout_Image %>
+    <div class="nsw-callout__pictogram" aria-hidden="true">
+      {$Callout_Image}
+    </div>
+    <% else_if $Callout_Pictogram %>
+    <div class="nsw-callout__pictogram" aria-hidden="true">
+        {$Callout_Pictogram}
+    </div>
+    <% end_if %>
     <div class="nsw-callout__content">
         <p class="nsw-h4">{$Callout_Title.XML}</p>
         <% if $Callout_HTML %>
