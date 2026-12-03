@@ -7,8 +7,6 @@ use SilverStripe\Core\Extension;
 use SilverStripe\Forms\FieldList;
 use SilverStripe\AssetAdmin\Forms\UploadField;
 use SilverStripe\Assets\Image;
-use gorriecoe\Link\Models\Link;
-use gorriecoe\LinkField\LinkField;
 use SilverStripe\LinkField\Models\Link as CoreLink;
 use SilverStripe\LinkField\Form\LinkField as CoreLinkField;
 use NSWDPC\Elemental\Models\DecoratedContent\ElementDecoratedContent;
@@ -16,20 +14,10 @@ use NSWDPC\Elemental\Models\FeaturedVideo\ElementFeaturedVideo;
 
 /**
  * Provides a "Content Image" and "Content Link" field for ElementContent
- *
- *
- * For BC:
- * Quick migration of ImageID->ContentImageID
- * This avoids collisions with historical usage of ElementDecoratedContent.Image
- * mysql> UPDATE ElementContent SET ContentImageID = ImageID WHERE ImageID <> 0;
- * mysql> ALTER TABLE ElementContent DROP COLUMN ImageID;
- *
  * @author Mark Taylor
  * @author James Ellis
  * @property int $ContentImageID
- * @property int $ContentLinkID
  * @method \SilverStripe\Assets\Image ContentImage()
- * @method \gorriecoe\Link\Models\Link ContentLink()
  * @extends \SilverStripe\Core\Extension<(\DNADesign\Elemental\Models\ElementContent & static)>
  * @property int $CoreContentLinkID
  * @method \SilverStripe\LinkField\Models\Link CoreContentLink()
@@ -38,13 +26,12 @@ class ElementContentExtension extends Extension
 {
     private static array $has_one = [
         'ContentImage' => Image::class,//avoid collision with ElementDecoratedContent
-        'ContentLink' => Link::class,
         'CoreContentLink' => CoreLink::class
     ];
 
     private static array $allowed_file_types = ['jpg', 'jpeg', 'gif', 'png', 'webp'];
 
-    private static array $owns = ['ContentImage', 'ContentLink', 'CoreContentLink'];
+    private static array $owns = ['ContentImage', 'CoreContentLink'];
 
     private static array $cascade_deletes = [
         'CoreContentLink'
@@ -53,8 +40,6 @@ class ElementContentExtension extends Extension
     private static array $cascade_duplicates = [
         'CoreContentLink'
     ];
-
-    private static bool $inline_editable = false;
 
     public function getAllowedFileTypes(): array
     {
@@ -83,8 +68,7 @@ class ElementContentExtension extends Extension
 
         if (in_array($this->getOwner()::class, $classes)) {
             $fields->removeByName([
-                'ContentLinkID','ContentLink',
-                'CoreContentLink',// link migration target
+                'CoreContentLink',
                 'ContentImageID','ContentImage'
             ]);
             return true;
@@ -103,7 +87,6 @@ class ElementContentExtension extends Extension
             return;
         }
 
-        $fields->removeByName(['ContentLinkID']);
         $fields->addFieldToTab(
             'Root.Image',
             UploadField::create(
@@ -132,42 +115,34 @@ class ElementContentExtension extends Extension
 
     /**
      * Return the field used to render the link
-     * This handles migration to the core silverstripe/linkfield model
      */
-    protected function getLinkField(): CoreLinkField|LinkField
+    protected function getLinkField(): CoreLinkField
     {
-        $contentLink = $this->getDerivedContentLink();
-        if ($contentLink instanceof CoreLink) {
-            return CoreLinkField::create('CoreContentLink', _t('nswds.LINK', 'Link'));
-        }
-
-        return LinkField::create('ContentLink', _t('nswds.LINK', 'Link'), $this->getOwner());
+        return CoreLinkField::create('CoreContentLink', _t('nswds.LINK', 'Link'));
     }
 
     /**
      * Template method for getDerivedContentLink
      */
-    public function DerivedContentLink(): CoreLink|Link
+    public function DerivedContentLink(): ?CoreLink
     {
         return $this->getDerivedContentLink();
     }
 
     /**
-     * Returns the migrated core Link if one exists, falling back to the
-     * legacy gorriecoe Link otherwise. Use this (not ContentLink()/ContentLinkID)
-     * anywhere the link is consumed - templates, controllers, other modules.
-     * This handle migration to the core silverstripe/linkfield model
+     * Return the link model
      */
-    public function getDerivedContentLink(): CoreLink|Link
+    public function getDerivedContentLink(): ?CoreLink
     {
-        $coreContentLink = $this->getOwner()->CoreContentLink();
-        /** @var Link $legacyContentLink */
-        $legacyContentLink = $this->getOwner()->getComponent('ContentLink');
-        if ($coreContentLink->isInDB() || !$legacyContentLink->isInDB()) {
-            return $coreContentLink;
-        }
+        return $this->getOwner()->CoreContentLink();
+    }
 
-        return $legacyContentLink;
+    /**
+     * BC method
+     */
+    public function getContentLink(): ?CoreLink
+    {
+        return $this->getDerivedContentLink();
     }
 
 }

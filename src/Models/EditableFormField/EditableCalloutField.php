@@ -2,8 +2,6 @@
 
 namespace NSWDPC\Waratah\Models\EditableFormField;
 
-use gorriecoe\Link\Models\Link;
-use gorriecoe\LinkField\LinkField;
 use SilverStripe\LinkField\Models\Link as CoreLink;
 use SilverStripe\LinkField\Form\LinkField as CoreLinkField;
 use SilverStripe\CMS\Controllers\ContentController;
@@ -17,8 +15,6 @@ use SilverStripe\UserForms\Model\EditableFormField\EditableLiteralField;
  * This field is rendered via nswds/Callout template
  * @author James
  * @property ?string $IconCode
- * @property int $LinkID
- * @method \gorriecoe\Link\Models\Link Link()
  * @property int $CoreLinkID
  * @method \SilverStripe\LinkField\Models\Link CoreLink()
  */
@@ -47,7 +43,6 @@ class EditableCalloutField extends EditableLiteralField
     ];
 
     private static array $has_one = [
-        'Link' => Link::class,
         'CoreLink' => CoreLink::class
     ];
 
@@ -93,7 +88,7 @@ class EditableCalloutField extends EditableLiteralField
             )
         );
 
-        $fields->removeByName(['LinkID', 'CoreLink']);
+        $fields->removeByName(['CoreLink']);
         $fields->insertAfter(
             'IconCode',
             $this->getLinkField()
@@ -106,42 +101,34 @@ class EditableCalloutField extends EditableLiteralField
 
     /**
      * Return the field used to render the link
-     * This handles migration to the core silverstripe/linkfield model
      */
-    protected function getLinkField(): CoreLinkField|LinkField
+    protected function getLinkField(): CoreLinkField
     {
-        $contentLink = $this->getDerivedLink();
-        if ($contentLink instanceof CoreLink) {
-            return CoreLinkField::create('CoreLink', _t('nswds.LINK', 'Link'));
-        }
-
-        return LinkField::create('Link', _t('nswds.LINK', 'Link'), $this);
+        return CoreLinkField::create('CoreLink', _t('nswds.LINK', 'Link'));
     }
 
     /**
      * Template method for getDerivedLink
      */
-    public function DerivedLink(): CoreLink|Link
+    public function DerivedLink(): ?CoreLink
     {
         return $this->getDerivedLink();
     }
 
     /**
-     * Returns the migrated core Link if one exists, falling back to the
-     * legacy gorriecoe Link otherwise. Use this (not Link()/LinkID)
-     * anywhere the link is consumed - templates, controllers, other modules.
-     * This handle migration to the core silverstripe/linkfield model
+     * Returns the link model
      */
-    public function getDerivedLink(): CoreLink|Link
+    public function getDerivedLink(): ?CoreLink
     {
-        $coreLink = $this->CoreLink();
-        /** @var Link $legacyLink */
-        $legacyLink = $this->getComponent('Link');
-        if ($coreLink->isInDB() || !$legacyLink->isInDB()) {
-            return $coreLink;
-        }
+        return $this->CoreLink();
+    }
 
-        return $legacyLink;
+    /**
+     * BC method
+     */
+    public function getLink(): ?CoreLink
+    {
+        return $this->getDerivedLink();
     }
 
     /**

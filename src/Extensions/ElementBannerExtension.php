@@ -10,8 +10,6 @@ use SilverStripe\Forms\FieldList;
 use SilverStripe\Forms\DropdownField;
 use SilverStripe\Forms\TextField;
 use SilverStripe\Forms\HTMLEditor\HTMLEditorField;
-use gorriecoe\Link\Models\Link;
-use gorriecoe\LinkField\LinkField;
 use SilverStripe\LinkField\Models\Link as CoreLink;
 use SilverStripe\LinkField\Form\MultiLinkField as CoreMultiLinkField;
 use UncleCheese\DisplayLogic\Forms\Wrapper;
@@ -23,7 +21,6 @@ use UncleCheese\DisplayLogic\Forms\Wrapper;
  * @property ?string $BannerBrand
  * @property ?string $HTML
  * @property ?string $BannerLinksTitle
- * @method \SilverStripe\ORM\ManyManyList<\gorriecoe\Link\Models\Link> BannerLinks()
  * @extends \SilverStripe\Core\Extension<(\NSWDPC\Elemental\Models\Banner\ElementBanner & static)>
  * @method \SilverStripe\ORM\HasManyList<\SilverStripe\LinkField\Models\Link> CoreBannerLinks()
  */
@@ -38,19 +35,12 @@ class ElementBannerExtension extends Extension
 
     public const BRAND_LIGHT = 'light';
 
-    private static bool $inline_editable = false;
-
     private static array $db = [
         'BannerStyle' => 'Varchar(64)',
         'AltStyle' => 'Boolean',// deprecated - see BannerBrand
         'BannerBrand' => 'Varchar(16)',// @since nswds v2.14
         'HTML' => 'HTMLText',
         'BannerLinksTitle' => 'Varchar(128)',
-    ];
-
-    private static array $many_many = [
-        // legacy links
-        'BannerLinks' => Link::class
     ];
 
     private static array $has_many = [
@@ -70,12 +60,6 @@ class ElementBannerExtension extends Extension
         'CoreBannerLinks',
     ];
 
-    private static array $many_many_extraFields = [
-        'BannerLinks' => [
-            'Sort' => 'Int'
-        ]
-    ];
-
     private static array $banner_styles = [
         'title-content' => 'Title and content',
         'title-content-image' => 'Title and content - with image',
@@ -88,7 +72,7 @@ class ElementBannerExtension extends Extension
     {
 
         $fields->removeByName([
-            'BannerLinks', 'BannerLinksTitle',
+            'BannerLinksTitle',
             'CoreBannerLinks',
             'AltStyle'
         ]);
@@ -163,24 +147,13 @@ class ElementBannerExtension extends Extension
                 _t('nswds.LINKSTITLE', 'Title of link list'),
             )
         );
-        // the new links field (migration target)
+        // links field
         $linksCompositeField->push(
             CoreMultiLinkField::create(
                 'CoreBannerLinks',
                 _t('nswds.LINKS', 'Links (new)')
             )
         );
-
-        // Legacy field, only show if there are actual unmigrated links remaining
-        if ($this->getOwner()->BannerLinks()->filter(['IsMigrated' => 0])->count() > 0) {
-            $linksCompositeField->push(
-                LinkField::create(
-                    'BannerLinks',
-                    _t('nswds.LINKS', 'Links (legacy)'),
-                    $this->getOwner()
-                )->setSortColumn('Sort')
-            );
-        }
 
         // fire on display logic choice
         $linksFieldWrapper = Wrapper::create($linksCompositeField);
@@ -227,28 +200,15 @@ class ElementBannerExtension extends Extension
      */
     public function getBannerLinksList(): \SilverStripe\Model\List\SS_List
     {
+        return $this->getOwner()->CoreBannerLinks()->sort(['Sort' => 'ASC']);
+    }
 
-        $coreBannerLinks = $this->getOwner()->CoreBannerLinks()->sort(['Sort' => 'ASC']);
-        $unmigratedBannerLinks = $this->getOwner()->BannerLinks()->filter(['IsMigrated' => 0]);
-        if ($unmigratedBannerLinks->count() == 0) {
-            // all migrated, show all core links found
-            return $coreBannerLinks;
-        }
-
-        $result = \SilverStripe\Model\List\ArrayList::create();
-        // get all new 'core' record links
-        foreach ($coreBannerLinks as $coreBannerLink) {
-            $result->push($coreBannerLink);
-        }
-
-        // add on any unmigrated records
-        foreach ($unmigratedBannerLinks as $unmigratedBannerLink) {
-            // not yet migrated
-            $result->push($unmigratedBannerLink);
-        }
-
-        // return sorted result
-        return $result->sort(['Sort' => 'ASC']);
+    /**
+     * BC method
+     */
+    public function getBannerLinks(): \SilverStripe\Model\List\SS_List
+    {
+        return $this->getBannerLinksList();
     }
 
 }

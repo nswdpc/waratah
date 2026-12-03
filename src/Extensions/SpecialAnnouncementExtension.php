@@ -56,10 +56,6 @@ class SpecialAnnouncementExtension extends Extension implements TemplateGlobalPr
     public static function get_waratah_global_alerts(): ?ArrayList
     {
         $announcements = SpecialAnnouncement::get_special_announcements();
-        $announcements = $announcements->setQueriedColumns([
-            'Title','IsGlobal','LinkID','ImageID',
-            'AlertState','ShortDescription'
-        ]);
         if ($announcements->count() == 0) {
             return null;
         }
@@ -71,6 +67,7 @@ class SpecialAnnouncementExtension extends Extension implements TemplateGlobalPr
             $linkTitle = '';
             $link = $announcement->getDerivedLink('Link');
             if ($link && $link->isInDB()) {
+                // see \NSWDPC\Waratah\Extensions\CoreLinkExtension
                 $linkURL = $link->getLinkURL();
                 $linkTitle = $link->Title;
             }

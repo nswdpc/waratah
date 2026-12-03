@@ -63,8 +63,6 @@ class ElementalUtilityList extends BaseElement
      */
     public const FEATURE_SHARE = 'share';
 
-    private static bool $inline_editable = true;
-
     private static string $table_name = 'ElementalUtilityList';
 
     private static string $singular_name = 'Utility list (NSW Design System)';

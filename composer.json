@@ -35,11 +35,10 @@
         "nswdpc/silverstripe-field-hint": "^2",
         "nswdpc/silverstripe-grid-helpers": "^2",
         "nswdpc/silverstripe-datetime-inputs": "^2",
-        "nswdpc/silverstripe-notices": "^2 || ^3",
+        "nswdpc/silverstripe-notices": "^3",
         "nswdpc/silverstripe-analytics-chooser": "^1",
-        "nswdpc/silverstripe-linkfield": "^2.1",
         "silverstripe/linkfield": "^5",
-        "nswdpc/silverstripe-schema-specialannouncement": "^2.1"
+        "nswdpc/silverstripe-schema-specialannouncement": "^3"
     },
     "require-dev": {
         "cambis/silverstripe-rector": "^2",
