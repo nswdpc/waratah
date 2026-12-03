@@ -31,14 +31,12 @@
         "nswdpc/silverstripe-nsw-design-system": "self.version"
     },
     "require": {
-        "nswdpc/silverstripe-content-boilerplate": "^2",
+        "nswdpc/silverstripe-content-boilerplate": "^3.0.0",
         "nswdpc/silverstripe-field-hint": "^2",
         "nswdpc/silverstripe-grid-helpers": "^2",
         "nswdpc/silverstripe-datetime-inputs": "^2",
         "nswdpc/silverstripe-notices": "^3",
-        "nswdpc/silverstripe-analytics-chooser": "^1",
-        "silverstripe/linkfield": "^5",
-        "nswdpc/silverstripe-schema-specialannouncement": "^3"
+        "nswdpc/silverstripe-analytics-chooser": "^1"
     },
     "require-dev": {
         "cambis/silverstripe-rector": "^2",
