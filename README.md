@@ -33,6 +33,9 @@ Starting within a standard Silverstripe installation, install via [Composer](htt
 
 Read [important changes in ^3](./docs/en/006_v3_changes.md)
 
+- v3.x: link migration support for core link model `composer require nswdpc/waratah:^3`
+- v4.x: uses core link model `composer require nswdpc/waratah:^4`
+
 ### Silverstripe ^5
 
 Read [important changes in ^2](./docs/en/006_v2_changes.md)
