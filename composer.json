@@ -31,7 +31,7 @@
         "nswdpc/silverstripe-nsw-design-system": "self.version"
     },
     "require": {
-        "nswdpc/silverstripe-content-boilerplate": "dev-master as 3.0.0",
+        "nswdpc/silverstripe-content-boilerplate": "^3.0.0",
         "nswdpc/silverstripe-field-hint": "^2",
         "nswdpc/silverstripe-grid-helpers": "^2",
         "nswdpc/silverstripe-datetime-inputs": "^2",
