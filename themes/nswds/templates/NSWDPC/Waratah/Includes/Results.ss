@@ -8,7 +8,7 @@
     <% end_if %>
 
     <% loop $Results %>
-        <% if $SearchResultItem %>
+        <% if $CanRenderResult %>
             <%-- the provider renders its own result --%>
             {$Me}
         <% else %>

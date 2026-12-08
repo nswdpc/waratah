@@ -1,61 +1,44 @@
+<% if $Top.IsLandingPage %>
+    <div class="nsw-container">
+<% end_if %>
 
-<div class="nsw-container nsw-p-top-sm nsw-p-bottom-lg" data-page-type="2">
+<section class="nsw-section" data-type="searchresults">
 
 <% if $UseAdvancedSearch %>
 
     <%-- Search page with filter form on left, results on right --%>
 
-    <div class="nsw-layout">
-
-        <div class="nsw-layout__main">
-            <% include NSWDPC/Waratah/PageIntro %>
-        </div>
-        <div class="nsw-layout__sidebar nsw-layout__sidebar--desktop"></div>
-
-    </div>
-
-    <div class="nsw-layout">
-
-        <aside class="nsw-layout__sidebar nsw-layout__sidebar--desktop">
+    <div class="nsw-grid">
+        <div class="nsw-col nsw-col-4">
             <% if $Form %>
                 <% with $Form %>
                     <% include NSWDPC/Waratah/AdvancedSearch %>
                 <% end_with %>
             <% end_if %>
-        </aside>
+        </div>
 
-        <main id="main-content" class="nsw-layout__main">
+        <div class="nsw-col nsw-col-8">
             <% include NSWDPC/Waratah/Results Results=$Results, SearchQuery=$SearchQuery %>
-        </main>
-
+        </div>
     </div>
 
 <% else %>
 
-    <%-- Search page with filter form at top, results under --%>
+    <%-- Simple search page with filter form at top, results under --%>
 
-    <div class="nsw-layout">
+    <% if $Form %>
+        <% with $Form %>
+            <% include NSWDPC/Waratah/SimpleSearch %>
+        <% end_with %>
+    <% end_if %>
 
-        <main id="main-content" class="nsw-layout__main">
-            <%-- Render search title into main --%>
-            <% include NSWDPC/Waratah/PageIntro %>
+    <% include NSWDPC/Waratah/Results Results=$Results, SearchQuery=$SearchQuery %>
 
-            <% if $Form %>
-                <% with $Form %>
-                    <div class="nsw-m-y-lg">
-                        <% include NSWDPC/Waratah/SimpleSearch %>
-                    </div>
-                <% end_with %>
-            <% end_if %>
-            <% include NSWDPC/Waratah/Results Results=$Results, SearchQuery=$SearchQuery %>
-
-        </main>
-
-        <aside class="nsw-layout__sidebar nsw-layout__sidebar--desktop">
-        </aside>
-
-    </div>
 
 <% end_if %>
 
-</div>
+</section>
+
+<% if $Top.IsLandingPage %>
+    </div>
+<% end_if %>
